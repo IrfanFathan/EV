@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Range Log | EV Pulse India</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ffb4ab",
+                        "surface-tint": "#3ce36a",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "outline": "#869583",
+                        "on-primary-fixed": "#002108",
+                        "outline-variant": "#3c4a3c",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-primary-container": "#004c1b",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary": "#1b247f",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#000767",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "secondary-fixed": "#e0e0ff",
+                        "tertiary-container": "#ff9053",
+                        "inverse-primary": "#006e2a",
+                        "background": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-container": "#702d00",
+                        "tertiary-fixed": "#ffdbcb",
+                        "secondary-container": "#343d96",
+                        "tertiary": "#ffb996",
+                        "on-surface-variant": "#bbcbb8",
+                        "surface-variant": "#353534",
+                        "secondary": "#bdc2ff",
+                        "primary-container": "#00c853",
+                        "surface-container": "#201f1f",
+                        "surface": "#131313",
+                        "on-tertiary": "#552000",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed-dim": "#3ce36a",
+                        "on-tertiary-fixed": "#341100",
+                        "on-primary-fixed-variant": "#00531e",
+                        "surface-container-highest": "#353534",
+                        "on-surface": "#e5e2e1",
+                        "primary-fixed": "#69ff87",
+                        "on-secondary-container": "#a8afff",
+                        "on-tertiary-fixed-variant": "#793100",
+                        "surface-bright": "#3a3939",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "surface-dim": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "on-primary": "#003912",
+                        "primary": "#3fe56c",
+                        "surface-container-lowest": "#0e0e0e"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-primary {
+            box-shadow: 0 0 20px rgba(63, 229, 108, 0.15);
+        }
+        .kinetic-gradient {
+            background: radial-gradient(circle at top right, rgba(63, 229, 108, 0.08), transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl border-b border-[#3c4a3c]/15 shadow-[0_8px_32px_rgba(0,200,83,0.05)] flex justify-between items-center px-6 py-4">
+<div class="text-2xl font-bold tracking-tighter text-[#3fe56c] font-headline">EV Pulse India</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#bdc2ff] hover:text-[#3fe56c] transition-colors font-headline tracking-tight" href="#">Dashboard</a>
+<a class="text-[#3fe56c] border-b-2 border-[#3fe56c] pb-1 font-headline tracking-tight" href="#">Range Log</a>
+<a class="text-[#bdc2ff] hover:text-[#3fe56c] transition-colors font-headline tracking-tight" href="#">Community</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:bg-[#1c1b1b] p-2 rounded-full transition-all duration-200">notifications</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:bg-[#1c1b1b] p-2 rounded-full transition-all duration-200">settings</span>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile avatar" data-alt="Close-up portrait of a tech-savvy young man with short hair in soft studio lighting against a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDphyAaOVmzhJCLzfg4OfobptpK8ucJpvYLK_xEPxC87eObhWWjMsMXiKToQn0ajuIc54aQCeEzwAq7DX1TIDu4ljap5knPMED9QI07_jO98jhmhg7-MQpeBd1g-LbbLPG-onbmMbomDtZ-sYCCAm1S_-Aws3zbPC5kUXXx--4kH7TVZ02e6ifVIFHeMJc3pZcbG-DxRcL4iJw7qLf6bv7DQjkbBXADmtyJAzcZNS_lBySaEoMtZSuOwbN5TVNFcM6J3nhiNy0c-MY"/>
+</div>
+</div>
+</nav>
+<div class="flex pt-20 pb-24 md:pb-0 min-h-screen kinetic-gradient">
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-80px)] w-64 border-r border-[#3c4a3c]/15 bg-[#0e0e0e] py-8 sticky top-20">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-xl">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">electric_car</span>
+</div>
+<div>
+<div class="text-sm font-bold text-primary font-headline">Nexon EV Max</div>
+<div class="text-[10px] text-on-surface-variant font-mono">MH-12-EV-2024</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 px-6 py-3 text-[#bdc2ff] hover:bg-[#1c1b1b] hover:translate-x-1 transition-transform text-sm" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span>Error Library</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#bdc2ff] hover:bg-[#1c1b1b] hover:translate-x-1 transition-transform text-sm" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Service History</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#bdc2ff] hover:bg-[#1c1b1b] hover:translate-x-1 transition-transform text-sm" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span>Charging Map</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 bg-[#3fe56c]/10 text-[#3fe56c] border-r-4 border-[#3fe56c] text-sm" href="#">
+<span class="material-symbols-outlined">memory</span>
+<span>Diagnostics</span>
+</a>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full py-3 px-4 bg-primary text-on-primary font-bold rounded-xl active:scale-95 transition-transform text-sm">Upgrade Plan</button>
+<div class="space-y-1">
+<a class="flex items-center gap-4 py-2 text-[#bdc2ff] hover:text-white transition-colors text-xs" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-4 py-2 text-error hover:text-white transition-colors text-xs" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-4 md:px-10 py-8 overflow-x-hidden">
+<header class="mb-10">
+<h1 class="text-4xl md:text-5xl font-bold font-headline tracking-tighter text-on-surface mb-2">Range Log</h1>
+<p class="text-on-surface-variant max-w-2xl font-body">Analyze your real-world efficiency and optimize your driving style for maximum Indian road range.</p>
+</header>
+<!-- Top Section: Efficiency Trend Chart -->
+<section class="mb-12">
+<div class="bg-surface-container/80 backdrop-blur-md rounded-xl p-6 border border-outline-variant/10 shadow-xl overflow-hidden relative">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h2 class="text-xl font-headline font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">insights</span>
+                                Efficiency Trend
+                            </h2>
+<p class="text-xs text-on-surface-variant font-mono">Real-world vs. ARAI Certification</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary shadow-[0_0_8px_rgba(63,229,108,0.5)]"></div>
+<span class="text-xs text-on-surface">Actual (Wh/km)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 border-t-2 border-dashed border-tertiary"></div>
+<span class="text-xs text-on-surface">Target (135 Wh/km)</span>
+</div>
+</div>
+</div>
+<!-- Custom Chart Implementation using SVG & Grid -->
+<div class="h-64 w-full relative group">
+<!-- Y-Axis Labels -->
+<div class="absolute left-0 h-full flex flex-col justify-between text-[10px] text-on-surface-variant font-mono py-2">
+<span>180</span>
+<span>150</span>
+<span>120</span>
+<span>90</span>
+<span>60</span>
+</div>
+<!-- Grid Lines & Dashboard Visualization -->
+<div class="ml-10 h-full border-l border-b border-outline-variant/20 relative">
+<!-- Background dashed target line -->
+<div class="absolute w-full border-t border-dashed border-tertiary/40 top-[40%] z-0"></div>
+<!-- Asymmetric Trend Path -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 1000 200">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#3fe56c" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#3fe56c" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Area fill -->
+<path d="M0,120 L150,140 L300,110 L450,130 L600,105 L750,125 L900,95 L1000,100 L1000,200 L0,200 Z" fill="url(#chartGradient)"></path>
+<!-- Line stroke -->
+<path d="M0,120 L150,140 L300,110 L450,130 L600,105 L750,125 L900,95 L1000,100" fill="none" stroke="#3fe56c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Scatter points -->
+<circle cx="0" cy="120" fill="#3fe56c" r="4"></circle>
+<circle cx="150" cy="140" fill="#3fe56c" r="4"></circle>
+<circle cx="300" cy="110" fill="#3fe56c" r="4"></circle>
+<circle cx="450" cy="130" fill="#3fe56c" r="4"></circle>
+<circle cx="600" cy="105" fill="#3fe56c" r="4"></circle>
+<circle cx="750" cy="125" fill="#3fe56c" r="4"></circle>
+<circle cx="900" cy="95" fill="#3fe56c" r="4"></circle>
+<circle cx="1000" cy="100" fill="#3fe56c" r="4"></circle>
+</svg>
+</div>
+<!-- X-Axis Labels -->
+<div class="ml-10 mt-2 flex justify-between text-[10px] text-on-surface-variant font-mono">
+<span>OCT 01</span>
+<span>OCT 05</span>
+<span>OCT 10</span>
+<span>OCT 15</span>
+<span>OCT 20</span>
+<span>OCT 25</span>
+<span>OCT 30</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Middle Section: Log a Trip Form -->
+<section class="mb-12">
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/15 relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="flex items-center gap-3 mb-8">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">add_road</span>
+</div>
+<h2 class="text-2xl font-headline font-bold">Log a Trip</h2>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- SoC Controls -->
+<div class="space-y-6">
+<label class="block">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-2 block">Starting SoC</span>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-3xl font-mono text-primary p-4 rounded-t-lg transition-all" placeholder="100" type="number"/>
+<span class="absolute right-4 bottom-4 text-on-surface-variant font-mono">%</span>
+</div>
+</label>
+<label class="block">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-2 block">Ending SoC</span>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-3xl font-mono text-tertiary p-4 rounded-t-lg transition-all" placeholder="20" type="number"/>
+<span class="absolute right-4 bottom-4 text-on-surface-variant font-mono">%</span>
+</div>
+</label>
+</div>
+<!-- Distance & Info -->
+<div class="space-y-6">
+<label class="block">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-2 block">Distance Traveled</span>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-3xl font-mono text-on-surface p-4 rounded-t-lg transition-all" placeholder="142.5" type="number"/>
+<span class="absolute right-4 bottom-4 text-on-surface-variant font-mono">km</span>
+</div>
+</label>
+<div>
+<span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-4 block">Condition Tags</span>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-full border border-primary text-primary text-xs font-bold hover:bg-primary/10 transition-colors" type="button">AC ON</button>
+<button class="px-3 py-1.5 rounded-full border border-outline-variant text-on-surface-variant text-xs font-bold hover:border-primary hover:text-primary transition-colors" type="button">HIGHWAY</button>
+<button class="px-3 py-1.5 rounded-full border border-outline-variant text-on-surface-variant text-xs font-bold hover:border-primary hover:text-primary transition-colors" type="button">CITY</button>
+<button class="px-3 py-1.5 rounded-full border border-outline-variant text-on-surface-variant text-xs font-bold hover:border-primary hover:text-primary transition-colors" type="button">RAIN</button>
+</div>
+</div>
+</div>
+<!-- Summary & Action -->
+<div class="bg-surface-container-high rounded-xl p-6 flex flex-col justify-between border border-outline-variant/10">
+<div>
+<div class="text-[10px] text-on-surface-variant font-mono mb-1">CALCULATED EFFICIENCY</div>
+<div class="text-5xl font-mono text-primary font-bold tracking-tighter">126<span class="text-lg ml-2 font-normal">Wh/km</span></div>
+<div class="mt-4 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span class="text-xs font-bold">Better than average</span>
+</div>
+</div>
+<button class="w-full py-4 bg-primary hover:bg-primary-container text-on-primary font-bold rounded-xl transition-all shadow-lg active:scale-[0.98] mt-8 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">save</span>
+                                LOG TRIP DATA
+                            </button>
+</div>
+</form>
+</div>
+</section>
+<!-- Bottom Section: Trip History List -->
+<section class="pb-12">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-headline font-bold">Trip History</h2>
+<div class="flex gap-2">
+<button class="p-2 bg-surface-container rounded-lg text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">filter_list</span></button>
+<button class="p-2 bg-surface-container rounded-lg text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">file_download</span></button>
+</div>
+</div>
+<div class="space-y-4">
+<!-- History Card 1 -->
+<div class="bg-surface-container p-5 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between border border-transparent hover:border-outline-variant/30 hover:bg-surface-container-high transition-all group">
+<div class="flex items-center gap-5 mb-4 md:mb-0">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<div class="text-center">
+<div class="text-xs font-bold">28</div>
+<div class="text-[8px] uppercase">Oct</div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Mumbai - Pune Expressway</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[10px] px-2 py-0.5 bg-background rounded text-on-surface-variant font-mono">148.2 km</span>
+<span class="text-[10px] px-2 py-0.5 bg-background rounded text-on-surface-variant font-mono">Highway</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-8 w-full md:w-auto justify-between md:justify-end">
+<div class="text-right">
+<div class="text-lg font-mono font-bold text-on-surface">142 <span class="text-[10px] font-normal text-on-surface-variant">Wh/km</span></div>
+</div>
+<div class="px-3 py-1 rounded bg-error/10 text-error text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                                +5.2%
+                            </div>
+<button class="hidden md:block text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- History Card 2 -->
+<div class="bg-surface-container p-5 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between border border-transparent hover:border-outline-variant/30 hover:bg-surface-container-high transition-all group">
+<div class="flex items-center gap-5 mb-4 md:mb-0">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<div class="text-center">
+<div class="text-xs font-bold">25</div>
+<div class="text-[8px] uppercase">Oct</div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Work Commute (Bandra)</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[10px] px-2 py-0.5 bg-background rounded text-on-surface-variant font-mono">12.5 km</span>
+<span class="text-[10px] px-2 py-0.5 bg-background rounded text-on-surface-variant font-mono">City</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-8 w-full md:w-auto justify-between md:justify-end">
+<div class="text-right">
+<div class="text-lg font-mono font-bold text-on-surface">118 <span class="text-[10px] font-normal text-on-surface-variant">Wh/km</span></div>
+</div>
+<div class="px-3 py-1 rounded bg-primary/10 text-primary text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_downward</span>
+                                -12.4%
+                            </div>
+<button class="hidden md:block text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- History Card 3 -->
+<div class="bg-surface-container p-5 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between border border-transparent hover:border-outline-variant/30 hover:bg-surface-container-high transition-all group">
+<div class="flex items-center gap-5 mb-4 md:mb-0">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<div class="text-center">
+<div class="text-xs font-bold">22</div>
+<div class="text-[8px] uppercase">Oct</div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Late Night Lonavala Run</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[10px] px-2 py-0.5 bg-background rounded text-on-surface-variant font-mono">92.0 km</span>
+<span class="text-[10px] px-2 py-0.5 bg-background rounded text-on-surface-variant font-mono">Hill Climb</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-8 w-full md:w-auto justify-between md:justify-end">
+<div class="text-right">
+<div class="text-lg font-mono font-bold text-on-surface">165 <span class="text-[10px] font-normal text-on-surface-variant">Wh/km</span></div>
+</div>
+<div class="px-3 py-1 rounded bg-tertiary/10 text-tertiary text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                +22.1%
+                            </div>
+<button class="hidden md:block text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-8 flex items-center justify-center gap-2">
+<button class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all"><span class="material-symbols-outlined">first_page</span></button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container text-on-surface hover:bg-primary/10 hover:text-primary transition-all font-bold">2</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container text-on-surface hover:bg-primary/10 hover:text-primary transition-all font-bold">3</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all"><span class="material-symbols-outlined">last_page</span></button>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Bar -->
+<footer class="md:hidden fixed bottom-0 left-0 w-full bg-[#0e0e0e]/90 backdrop-blur-lg border-t border-[#3c4a3c]/20 flex justify-around items-center px-4 pb-6 pt-3 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-[#bdc2ff]/60 active:bg-[#1c1b1b]" href="#">
+<span class="material-symbols-outlined">speed</span>
+<span class="font-body text-[10px] font-medium mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#3fe56c]/10 text-[#3fe56c] rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">ev_station</span>
+<span class="font-body text-[10px] font-medium mt-1">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#bdc2ff]/60 active:bg-[#1c1b1b]" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-body text-[10px] font-medium mt-1">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#bdc2ff]/60 active:bg-[#1c1b1b]" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="font-body text-[10px] font-medium mt-1">Service</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#bdc2ff]/60 active:bg-[#1c1b1b]" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body text-[10px] font-medium mt-1">Profile</span>
+</a>
+</footer>
+</body></html>

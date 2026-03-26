@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Error Library | EV Pulse India</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ffb4ab",
+                        "surface-tint": "#3ce36a",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "outline": "#869583",
+                        "on-primary-fixed": "#002108",
+                        "outline-variant": "#3c4a3c",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-primary-container": "#004c1b",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary": "#1b247f",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#000767",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "secondary-fixed": "#e0e0ff",
+                        "tertiary-container": "#ff9053",
+                        "inverse-primary": "#006e2a",
+                        "background": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-container": "#702d00",
+                        "tertiary-fixed": "#ffdbcb",
+                        "secondary-container": "#343d96",
+                        "tertiary": "#ffb996",
+                        "on-surface-variant": "#bbcbb8",
+                        "surface-variant": "#353534",
+                        "secondary": "#bdc2ff",
+                        "primary-container": "#00c853",
+                        "surface-container": "#201f1f",
+                        "surface": "#131313",
+                        "on-tertiary": "#552000",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed-dim": "#3ce36a",
+                        "on-tertiary-fixed": "#341100",
+                        "on-primary-fixed-variant": "#00531e",
+                        "surface-container-highest": "#353534",
+                        "on-surface": "#e5e2e1",
+                        "primary-fixed": "#69ff87",
+                        "on-secondary-container": "#a8afff",
+                        "on-tertiary-fixed-variant": "#793100",
+                        "surface-bright": "#3a3939",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "surface-dim": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "on-primary": "#003912",
+                        "primary": "#3fe56c",
+                        "surface-container-lowest": "#0e0e0e"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(32, 31, 31, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        .glow-green {
+            box-shadow: 0 0 20px rgba(63, 229, 108, 0.15);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #3c4a3c; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl border-b border-[#3c4a3c]/15 shadow-[0_8px_32px_rgba(0,200,83,0.05)]">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-[#3fe56c] font-headline">EV Pulse India</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#bdc2ff] hover:text-[#3fe56c] transition-colors font-headline tracking-tight" href="#">Dashboard</a>
+<a class="text-[#bdc2ff] hover:text-[#3fe56c] transition-colors font-headline tracking-tight" href="#">Range Log</a>
+<a class="text-[#bdc2ff] hover:text-[#3fe56c] transition-colors font-headline tracking-tight" href="#">Community</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#bdc2ff] hover:bg-[#1c1b1b] rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#bdc2ff] hover:bg-[#1c1b1b] rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="User profile avatar" data-alt="close-up of a high-tech minimalist profile avatar silhouette against a dark glowing green background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdsMu-3KfMPmPmX-lTLlvGXAgxcbk-e3_SAhfjaRdw2GBVFPam-5JiR2bCGcomIWaT5qTqfhGAl0y52cEuD5KAddvk5X4i5V4lby2vtw12zMlJoMQYLB8JTWxywmACmYfr8bqjeYqXkWbADIYTmcfi2XQSffhNwqY4o-vlhIJOhmFelU1J7eESH34gF7UfYxwzn00DnIaHjFRbaRuN8Ch8pMnQMvWgVw2Oi7fTnG1GR7EUdtXZOc4qGBi2-MHGgNvT1uxqkHY57EE"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-32 px-4 md:px-8 max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-12">
+<h1 class="text-5xl md:text-6xl font-headline font-bold tracking-tighter text-on-surface mb-4">
+                Error <span class="text-primary">Library</span>
+</h1>
+<p class="text-on-surface-variant max-w-2xl text-lg">
+                The ultimate diagnostic HUD for Indian electric vehicle owners. Decipher dashboard symbols and DTC codes in real-time.
+            </p>
+</header>
+<!-- Search & Filters -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+<div class="lg:col-span-2 space-y-6">
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-lowest border-b-2 border-outline-variant focus:border-primary focus:ring-0 py-4 pl-12 pr-4 font-mono transition-all text-on-surface placeholder:text-on-surface-variant/50" placeholder="Search by symbol name or DTC code (e.g. P0A1B)..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-medium transition-all">All Symbols</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all">Critical</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all">Warning</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all">Info</button>
+</div>
+</div>
+<!-- DTC Lookup Sidebar -->
+<div class="glass-card p-6 rounded-xl border border-outline-variant/15 glow-green h-fit">
+<h3 class="font-headline font-bold text-xl mb-4 text-secondary">DTC Code Lookup</h3>
+<p class="text-xs text-on-surface-variant mb-4 font-body">Enter the specific diagnostic trouble code from your OBD-II scanner.</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 font-mono text-primary uppercase" placeholder="P0XXX" type="text"/>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-bold hover:shadow-[0_0_15px_rgba(63,229,108,0.4)] transition-all">
+<span class="material-symbols-outlined text-sm">bolt</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Symbol Grid -->
+<section class="mb-16">
+<h2 class="font-headline text-2xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">grid_view</span>
+                Dashboard Indicators
+            </h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+<!-- Symbol Card 1 -->
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 hover:border-error/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-error/10 rounded-lg text-error group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">report_problem</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-error-container text-on-error-container">Critical</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1 group-hover:text-error transition-colors">HV System Fault</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Serious electrical fault detected. Pull over safely and do not attempt to restart the vehicle.</p>
+</div>
+<!-- Symbol Card 2 -->
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 hover:border-tertiary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary/10 rounded-lg text-tertiary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">battery_alert</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container">Warning</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1 group-hover:text-tertiary transition-colors">Battery Critical</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">State of charge below 5%. Power output will be severely restricted immediately.</p>
+</div>
+<!-- Symbol Card 3 -->
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 rounded-lg text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">speed</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-primary-container text-on-primary-container">Info</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1 group-hover:text-primary transition-colors">Turtle Mode</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Reduced power mode active due to high battery temperature or low charge level.</p>
+</div>
+<!-- Symbol Card 4 -->
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 hover:border-secondary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary/10 rounded-lg text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">ev_station</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container">Info</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1 group-hover:text-secondary transition-colors">Charger Plugged</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Vehicle is currently connected to a charging station. Drive-away interlock active.</p>
+</div>
+<!-- Repeating for Grid density as requested (20 symbols) -->
+<!-- Card 5 -->
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 hover:border-error/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-error/10 rounded-lg text-error">
+<span class="material-symbols-outlined text-3xl">thermometer_gain</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-error-container text-on-error-container">Critical</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">Motor Overheat</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Drive unit temperature exceeding safety limits. Stop vehicle immediately.</p>
+</div>
+<!-- Card 6 -->
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 hover:border-tertiary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined text-3xl">tire_repair</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container">Warning</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">TPMS Alert</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Low tire pressure detected. High rolling resistance can reduce range significantly.</p>
+</div>
+<!-- Card 7 -->
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined text-3xl">ac_unit</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-primary-container text-on-primary-container">Info</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">Pre-Conditioning</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Battery thermal management is active to optimize for fast charging or range.</p>
+</div>
+<!-- Card 8 -->
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 hover:border-error/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-error/10 rounded-lg text-error">
+<span class="material-symbols-outlined text-3xl">car_repair</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-error-container text-on-error-container">Critical</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">General Fault</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">System-wide diagnostic error. Visit your nearest authorized service center.</p>
+</div>
+<!-- Extra skeleton cards to fill the requested grid feel -->
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 opacity-70">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg mb-4"></div>
+<div class="h-4 w-3/4 bg-surface-container-high rounded mb-2"></div>
+<div class="h-10 w-full bg-surface-container-high rounded"></div>
+</div>
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 opacity-70">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg mb-4"></div>
+<div class="h-4 w-3/4 bg-surface-container-high rounded mb-2"></div>
+<div class="h-10 w-full bg-surface-container-high rounded"></div>
+</div>
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 opacity-70">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg mb-4"></div>
+<div class="h-4 w-3/4 bg-surface-container-high rounded mb-2"></div>
+<div class="h-10 w-full bg-surface-container-high rounded"></div>
+</div>
+<div class="group surface-container p-5 rounded-xl border border-outline-variant/10 opacity-70">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg mb-4"></div>
+<div class="h-4 w-3/4 bg-surface-container-high rounded mb-2"></div>
+<div class="h-10 w-full bg-surface-container-high rounded"></div>
+</div>
+</div>
+</section>
+<!-- Reboot & Reset Guides -->
+<section class="mb-12">
+<h2 class="font-headline text-2xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">restart_alt</span>
+                Reboot &amp; Reset Guides
+            </h2>
+<div class="space-y-4">
+<!-- Accordion 1: Tata -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/20 overflow-hidden">
+<button class="w-full flex justify-between items-center p-6 text-left hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center font-headline font-bold text-primary">T</div>
+<div>
+<h3 class="font-headline font-bold text-lg">Tata Motors (Nexon/Tiago/Tigor EV)</h3>
+<p class="text-xs text-on-surface-variant">Hard reset and infotainment reboot</p>
+</div>
+</div>
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+<div class="p-6 pt-0 border-t border-outline-variant/10 bg-surface-container-lowest/50">
+<div class="prose prose-invert max-w-none text-on-surface-variant text-sm space-y-3">
+<p>To reboot the ZConnect system or clear transient software errors:</p>
+<ul class="list-disc pl-5 space-y-2">
+<li><strong>Infotainment Reboot:</strong> Hold the 'Mute' and 'Phone' buttons on the steering wheel for 10 seconds.</li>
+<li><strong>Hard Cycle:</strong> Switch off the ignition, lock the vehicle, and wait for 5 minutes until the electronics fully discharge before restarting.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Accordion 2: MG -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/20 overflow-hidden">
+<button class="w-full flex justify-between items-center p-6 text-left hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center font-headline font-bold text-secondary">M</div>
+<div>
+<h3 class="font-headline font-bold text-lg">MG Motor (ZS EV / Comet)</h3>
+<p class="text-xs text-on-surface-variant">System reset procedures</p>
+</div>
+</div>
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+<!-- Accordion 3: Ather -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/20 overflow-hidden">
+<button class="w-full flex justify-between items-center p-6 text-left hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center font-headline font-bold text-primary">A</div>
+<div>
+<h3 class="font-headline font-bold text-lg">Ather Energy (450X / 450S)</h3>
+<p class="text-xs text-on-surface-variant">Dashboard reboot and Shutdown mode</p>
+</div>
+</div>
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Help Section -->
+<section class="glass-card p-8 rounded-2xl border border-primary/20 relative overflow-hidden">
+<div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
+<div>
+<h2 class="font-headline text-3xl font-bold mb-2">Can't find your error?</h2>
+<p class="text-on-surface-variant">Our community of 25,000+ EV owners is here to help you troubleshoot.</p>
+</div>
+<button class="bg-primary text-on-primary font-bold px-8 py-4 rounded-xl flex items-center gap-3 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">groups</span>
+                    Ask the Community
+                </button>
+</div>
+<!-- Decorative Glow -->
+<div class="absolute -right-20 -bottom-20 w-64 h-64 bg-primary/10 blur-[100px] rounded-full"></div>
+</section>
+</main>
+<!-- Side Navigation Bar (Hidden on Mobile) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-screen w-20 flex-col items-center py-8 bg-[#0e0e0e] border-r border-[#3c4a3c]/15 z-40 pt-24">
+<div class="flex flex-col gap-6">
+<button class="p-3 text-[#bdc2ff] hover:bg-[#1c1b1b] rounded-xl transition-all group relative">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="absolute left-16 bg-surface-container px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Error Library</span>
+</button>
+<button class="p-3 text-[#bdc2ff] hover:bg-[#1c1b1b] rounded-xl transition-all group relative">
+<span class="material-symbols-outlined">history</span>
+<span class="absolute left-16 bg-surface-container px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Service History</span>
+</button>
+<button class="p-3 text-[#bdc2ff] hover:bg-[#1c1b1b] rounded-xl transition-all group relative">
+<span class="material-symbols-outlined">bolt</span>
+<span class="absolute left-16 bg-surface-container px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Charging Map</span>
+</button>
+<button class="p-3 text-[#bdc2ff] hover:bg-[#1c1b1b] rounded-xl transition-all group relative">
+<span class="material-symbols-outlined">memory</span>
+<span class="absolute left-16 bg-surface-container px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Diagnostics</span>
+</button>
+</div>
+<div class="mt-auto flex flex-col gap-6">
+<button class="p-3 text-[#bdc2ff] hover:bg-[#1c1b1b] rounded-xl transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</aside>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#0e0e0e]/90 backdrop-blur-lg border-t border-[#3c4a3c]/20 flex justify-around items-center px-4 pb-6 pt-3 z-50 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-[#bdc2ff]/60" href="#">
+<span class="material-symbols-outlined">speed</span>
+<span class="text-[10px] font-medium font-label mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#3fe56c]/10 text-[#3fe56c] rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="text-[10px] font-medium font-label mt-1">Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#bdc2ff]/60" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[10px] font-medium font-label mt-1">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#bdc2ff]/60" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="text-[10px] font-medium font-label mt-1">Service</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#bdc2ff]/60" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium font-label mt-1">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-24 md:bottom-8 bg-primary text-on-primary p-4 rounded-full shadow-2xl glow-green z-40 active:scale-90 transition-transform md:hidden">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>
